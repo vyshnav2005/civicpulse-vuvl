@@ -1,0 +1,57 @@
+{% extends "pulse/base.html" %}
+
+{% block title %}Dashboard | CivicPulse{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">COMMUNITY OVERVIEW</p>
+        <h1>Issue dashboard</h1>
+        <p class="muted">Track local concerns and see what needs attention.</p>
+    </div>
+    <a class="button" href="{% url 'issue_create' %}">+ Report an issue</a>
+</section>
+
+<section class="stats-grid" aria-label="Issue statistics">
+    <article class="stat-card"><span>Total issues</span><strong>{{ total_issues }}</strong></article>
+    <article class="stat-card"><span>Open</span><strong>{{ open_issues }}</strong></article>
+    <article class="stat-card"><span>In progress</span><strong>{{ in_progress_issues }}</strong></article>
+    <article class="stat-card"><span>Resolved</span><strong>{{ resolved_issues }}</strong></article>
+</section>
+
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <h2>Recent reports</h2>
+            <p class="muted">{{ new_this_month }} submitted in the last 30 days</p>
+        </div>
+        <a href="{% url 'issue_list' %}">View all issues</a>
+    </div>
+    {% if recent_issues %}
+        <div class="issue-list">
+            {% for issue in recent_issues %}
+                <a class="issue-row" href="{{ issue.get_absolute_url }}">
+                    <span class="issue-copy">
+                        <strong>{{ issue.title }}</strong>
+                        <span class="muted">{{ issue.category }} &middot; {{ issue.location }}</span>
+                    </span>
+                    <span class="status status-{{ issue.status }}">{{ issue.get_status_display }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">No issues have been reported yet. Be the first to report one.</p>
+    {% endif %}
+</section>
+
+{% if category_counts %}
+<section class="panel">
+    <h2>Issues by category</h2>
+    <ul class="category-list">
+        {% for category in category_counts %}
+            <li><span>{{ category.name }}</span><strong>{{ category.issue_count }}</strong></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endblock %}

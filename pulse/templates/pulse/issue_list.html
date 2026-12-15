@@ -1,0 +1,56 @@
+{% extends "pulse/base.html" %}
+
+{% block title %}Issues | CivicPulse{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">COMMUNITY REPORTS</p>
+        <h1>Reported issues</h1>
+        <p class="muted">Search and filter issues reported in your community.</p>
+    </div>
+    <a class="button" href="{% url 'issue_create' %}">+ Report an issue</a>
+</section>
+
+<form class="filter-form panel" method="get">
+    <label>Search
+        <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Issue or location">
+    </label>
+    <label>Status
+        <select name="status">
+            <option value="">All statuses</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Category
+        <select name="category">
+            <option value="">All categories</option>
+            {% for category in categories %}
+                <option value="{{ category.slug }}" {% if active_category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button class="button" type="submit">Apply filters</button>
+    <a class="button button-secondary" href="{% url 'issue_list' %}">Clear</a>
+</form>
+
+<section class="panel">
+    {% if issues %}
+        <div class="issue-list">
+            {% for issue in issues %}
+                <a class="issue-row" href="{{ issue.get_absolute_url }}">
+                    <span class="issue-copy">
+                        <strong>{{ issue.title }}</strong>
+                        <span class="muted">{{ issue.category }} &middot; {{ issue.location }} &middot; {{ issue.created_at|date:"M j, Y" }}</span>
+                    </span>
+                    <span class="status status-{{ issue.status }}">{{ issue.get_status_display }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">No issues match these filters.</p>
+    {% endif %}
+</section>
+{% endblock %}

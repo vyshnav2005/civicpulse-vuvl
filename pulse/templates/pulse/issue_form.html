@@ -1,0 +1,19 @@
+{% extends "pulse/base.html" %}
+
+{% block title %}Report an issue | CivicPulse{% endblock %}
+
+{% block content %}
+<section class="form-panel panel">
+    <p class="eyebrow">HELP IMPROVE YOUR COMMUNITY</p>
+    <h1>Report an issue</h1>
+    <p class="muted">Share what needs attention and where it is located.</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button class="button" type="submit">Submit report</button>
+            <a class="button button-secondary" href="{% url 'issue_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "pulse/base.html" %}
+
+{% block title %}{{ issue.title }} | CivicPulse{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'issue_list' %}">&larr; Back to issues</a></p>
+<article class="panel detail-panel">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">{{ issue.category }}</p>
+            <h1>{{ issue.title }}</h1>
+        </div>
+        <span class="status status-{{ issue.status }}">{{ issue.get_status_display }}</span>
+    </div>
+    <p class="muted">{{ issue.location }} &middot; Reported {{ issue.created_at|date:"M j, Y" }}</p>
+    <div class="description">{{ issue.description|linebreaks }}</div>
+    {% if issue.photo %}
+        <img class="issue-photo" src="{{ issue.photo.url }}" alt="Photo for {{ issue.title }}">
+    {% endif %}
+    {% if issue.resolved_at %}
+        <p class="muted">Resolved {{ issue.resolved_at|date:"M j, Y" }}</p>
+    {% endif %}
+</article>
+
+<section class="panel status-panel">
+    <h2>Update issue status</h2>
+    <form method="post" class="inline-form">
+        {% csrf_token %}
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="open" {% if issue.status == "open" %}selected{% endif %}>Open</option>
+            <option value="in_progress" {% if issue.status == "in_progress" %}selected{% endif %}>In progress</option>
+            <option value="resolved" {% if issue.status == "resolved" %}selected{% endif %}>Resolved</option>
+            <option value="closed" {% if issue.status == "closed" %}selected{% endif %}>Closed</option>
+        </select>
+        <button class="button" type="submit">Save status</button>
+    </form>
+</section>
+{% endblock %}
