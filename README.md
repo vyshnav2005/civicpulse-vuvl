@@ -98,7 +98,7 @@ The Playwright configuration currently includes Chromium, Firefox, and WebKit pr
 
 ## Week 4 data findings
 
-See the [CivicPulse findings report](FINDINGS.md) for the data analytics snapshot, six charts, methodology, key findings, and three recommendations.
+See the [CivicPulse findings report](report/findings.md) for the data analytics snapshot, six charts, methodology, key findings, and three recommendations.
 
 ## Project structure
 
