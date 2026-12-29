@@ -96,6 +96,10 @@ npx playwright test
 
 The Playwright configuration currently includes Chromium, Firefox, and WebKit projects. Update the example tests and `baseURL` before using them against a local CivicPulse server.
 
+## Week 4 data findings
+
+See the [CivicPulse findings report](FINDINGS.md) for the data analytics snapshot, six charts, methodology, key findings, and three recommendations.
+
 ## Project structure
 
 ```text
